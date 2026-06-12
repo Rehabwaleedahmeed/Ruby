@@ -1,0 +1,36 @@
+Q1: What data does an event carry?
+
+- type
+- description
+- duration
+- timestamp
+
+Q2: How print and write to file together?
+ -ConsoleHandler
+ -FileHandler 
+
+Q3: What must every output have in common?
+-handle(event) 
+
+Q4: If adding a new output requires editing the router?
+the Open/Closed Principle is violated.
+The design prevents this because EventRouter depends only on the Handler interface and new outputs are added by creating new Handler classes and registering them.
+
+Bouns questions 
+
+1. New class:
+   SlackHandler
+   File: handlers/slack_handler.rb
+
+2. Required method:
+   handle(event)
+
+3. Existing files to open:
+   main.rb
+
+4. Principle:
+   Open/Closed Principle (O)
+
+   If I need to edit EventRouter to add Slack support,
+   the design is wrong. New handlers should be added
+   without modifying the router.
